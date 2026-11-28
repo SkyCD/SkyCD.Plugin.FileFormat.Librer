@@ -15,9 +15,9 @@
         <AssemblyTitle>Librer Disk Database</AssemblyTitle>
     </PropertyGroup>
     <PropertyGroup>
-        <Version>0.1.0</Version>
+        <Version>0.1.1</Version>
         <PackageId>SkyCD.Plugin.FileFormat.Librer</PackageId>
-        <Description>Import Librer disk databases. Original application https://github.com/PJDude/librer</Description>
+        <Description>Import Librer disk databases.</Description>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <PackageProjectUrl>https://github.com/SkyCD/SkyCD.Plugin.FileFormat.Librer</PackageProjectUrl>
