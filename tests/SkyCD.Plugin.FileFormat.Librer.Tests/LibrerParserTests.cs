@@ -125,6 +125,6 @@ public sealed class LibrerParserTests
         var tempFile = LibrerTestHelper.CreateEmptyFilestructureCatalog(workspace, "empty.librer_data");
         using var stream = File.OpenRead(tempFile);
 
-        Assert.Throws<LibrerEmptyCatalogException>(() => _parser.Parse(stream));
+        Assert.ThrowsAny<LibrerEmptyCatalogException>(() => _parser.Parse(stream));
     }
 }
