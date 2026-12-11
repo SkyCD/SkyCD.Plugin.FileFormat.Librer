@@ -184,7 +184,7 @@ public sealed class LibrerParser
         }
         catch (Exception ex)
         {
-            throw new LibrerCorruptFileException("Failed to parse HEADER MessagePack dictionary.", ex);
+            throw new LibrerHeaderParseException(ex);
         }
     }
 
@@ -223,7 +223,7 @@ public sealed class LibrerParser
         }
         catch (Exception ex)
         {
-            throw new LibrerCorruptFileException("Failed to parse filenames entry.", ex);
+            throw new LibrerFilenamesParseException(ex);
         }
     }
 
@@ -256,7 +256,7 @@ public sealed class LibrerParser
         }
         catch (Exception ex)
         {
-            throw new LibrerCorruptFileException("Failed to parse customdata entry.", ex);
+            throw new LibrerCustomDataParseException(ex);
         }
     }
 
@@ -265,7 +265,7 @@ public sealed class LibrerParser
         var entry = zipArchive.GetEntry("filestructure");
         if (entry is null)
         {
-            throw new LibrerEmptyCatalogException("Archive is missing filestructure entry.");
+            throw new LibrerMissingFileStructureException();
         }
 
         byte[] rawBytes;
@@ -278,7 +278,7 @@ public sealed class LibrerParser
 
         if (rawBytes.Length == 0)
         {
-            throw new LibrerEmptyCatalogException("filestructure entry is empty.");
+            throw new LibrerEmptyFileStructureException();
         }
 
         byte[] payload = DecompressIfNeeded(rawBytes, "filestructure");
@@ -289,7 +289,7 @@ public sealed class LibrerParser
         }
         catch (Exception ex)
         {
-            throw new LibrerCorruptFileException("Failed to parse filestructure entry.", ex);
+            throw new LibrerFileStructureParseException(ex);
         }
     }
 
