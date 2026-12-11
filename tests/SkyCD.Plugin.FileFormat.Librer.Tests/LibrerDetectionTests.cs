@@ -9,7 +9,7 @@ namespace SkyCD.Plugin.FileFormat.Librer.Tests;
 
 public sealed class LibrerDetectionTests
 {
-    private readonly LibrerPlugin _plugin = new();
+    private readonly LibrerPlugin _plugin = new(new RecordingTranslationRegistry());
 
     [Fact]
     public void SupportedFormat_ReturnsExpectedMetadata()
