@@ -1,0 +1,16 @@
+exceptions:
+  sky_cd:
+    plugin:
+      file_format:
+        librer:
+          exceptions:
+            librer_custom_data_parse_exception: "The catalog structure could not be read."
+            librer_decompression_exception: "The compressed catalog data could not be read."
+            librer_empty_file_structure_exception: "The catalog contains no usable entries."
+            librer_file_structure_parse_exception: "The catalog structure could not be read."
+            librer_filenames_parse_exception: "The catalog structure could not be read."
+            librer_header_parse_exception: "The catalog structure could not be read."
+            librer_invalid_archive_exception: "The catalog contains invalid data."
+            librer_missing_file_structure_exception: "A required part of the catalog is missing."
+            librer_missing_header_exception: "A required part of the catalog is missing."
+            librer_unsupported_version_exception: "The catalog format or version is unsupported."

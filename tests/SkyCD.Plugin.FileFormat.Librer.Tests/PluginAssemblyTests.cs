@@ -1,15 +1,32 @@
-using SkyCD.Testing;
+using System.Linq;
+using SkyCD.SDK.Capabilities.FileFormats;
+using SkyCD.SDK.Localization;
 using Xunit;
 
 namespace SkyCD.Plugin.FileFormat.Librer.Tests;
 
 public sealed class PluginAssemblyTests
 {
-    [Fact]
-    public void AssemblyExposesPluginCapabilities()
+    [Theory]
+    [InlineData("en")]
+    [InlineData("lt")]
+    public void AssemblyExposesTheReaderAndRegistersImportErrorTranslations(string culture)
     {
-        var metadata = PluginAssemblyMetadata.Inspect(System.Reflection.Assembly.Load("SkyCD.Plugin.FileFormat.Librer"));
+        Assert.Single(typeof(LibrerPlugin).GetConstructors());
+        var registry = new RecordingTranslationRegistry();
+        var reader = Assert.IsAssignableFrom<IFileReader>(new LibrerPlugin(registry));
+        Assert.False(reader.SupportedFormat.CanWrite);
+        Assert.IsNotAssignableFrom<IFileWriter>(reader);
 
-        Assert.NotEmpty(metadata.CapabilityTypes);
+        var catalog = Assert.IsType<EmbeddedTranslationCatalog>(registry.Catalog);
+        var yaml = Assert.IsType<string>(catalog.GetCatalog(culture));
+        var exceptionTypes = typeof(LibrerPlugin).Assembly.GetTypes()
+            .Where(type => !type.IsAbstract && type.Namespace == "SkyCD.Plugin.FileFormat.Librer.Exceptions").ToArray();
+        Assert.NotEmpty(exceptionTypes);
+        Assert.All(exceptionTypes, type =>
+        {
+            var key = ExceptionTranslationKey.FromType(type);
+            Assert.Contains($"            {key[(key.LastIndexOf('.') + 1)..]}: \"", yaml);
+        });
     }
 }

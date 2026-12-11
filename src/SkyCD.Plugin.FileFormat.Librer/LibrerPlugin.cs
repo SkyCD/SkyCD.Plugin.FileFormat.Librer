@@ -1,8 +1,11 @@
+using SkyCD.SDK.Localization;
+using SkyCD.SDK.Capabilities.Catalog;
+using System.Runtime.CompilerServices;
+using System.Collections.Generic;
 using System;
 using System.IO;
 using System.IO.Compression;
 using System.Threading;
-using System.Threading.Tasks;
 using SkyCD.SDK.Capabilities.FileFormats;
 using SkyCD.Plugin.FileFormat.Librer.Parsing;
 
@@ -11,8 +14,15 @@ namespace SkyCD.Plugin.FileFormat.Librer;
 /// <summary>
 /// File format capability plugin for importing Librer disk database files (*.librer_data, *.librer_data_compr, *.dat).
 /// </summary>
-public sealed class LibrerPlugin : IFileFormatPluginCapability, IContentAwareFileFormatCapability
+public sealed class LibrerPlugin : IFileReader, IContentAwareFileFormatCapability
 {
+    public LibrerPlugin(ITranslationRegistry registry)
+    {
+        ArgumentNullException.ThrowIfNull(registry);
+        registry.RegisterCatalog(new EmbeddedTranslationCatalog(typeof(LibrerPlugin).Assembly,
+            "SkyCD.Plugin.FileFormat.Librer.Translations."));
+    }
+
     private static readonly byte[] ZipLocalHeader = [0x50, 0x4B, 0x03, 0x04];
     private static readonly byte[] ZipEmptyHeader = [0x50, 0x4B, 0x05, 0x06];
     private static readonly byte[] ZipSpannedHeader = [0x50, 0x4B, 0x07, 0x08];
@@ -103,45 +113,30 @@ public sealed class LibrerPlugin : IFileFormatPluginCapability, IContentAwareFil
         return true;
     }
 
-    public Task<FileFormatReadResult> ReadAsync(
-        FileFormatReadRequest request,
-        CancellationToken cancellationToken = default)
+    public FileReadResult ReadAsync(string sourcePath, CancellationToken cancellationToken = default)
     {
-        try
-        {
-            var document = _parser.Parse(
-                request.Source,
-                request.Progress,
-                cancellationToken);
-
-            return Task.FromResult(new FileFormatReadResult
-            {
-                Success = true,
-                Payload = document
-            });
-        }
-        catch (OperationCanceledException)
-        {
-            throw;
-        }
-        catch (Exception exception)
-        {
-            return Task.FromResult(new FileFormatReadResult
-            {
-                Success = false,
-                Error = exception.Message
-            });
-        }
+        var metadata = new Dictionary<string, object?>(StringComparer.Ordinal);
+        return new FileReadResult(ReadRecordsAsync(sourcePath, metadata, cancellationToken), metadata);
     }
 
-    public Task<FileFormatWriteResult> WriteAsync(
-        FileFormatWriteRequest request,
-        CancellationToken cancellationToken = default)
+    private async IAsyncEnumerable<CatalogRecord> ReadRecordsAsync(
+        string sourcePath, Dictionary<string, object?> metadata, [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        return Task.FromResult(new FileFormatWriteResult
+        cancellationToken.ThrowIfCancellationRequested();
+        await using var stream = File.OpenRead(sourcePath);
+
+        var document = _parser.Parse(stream, cancellationToken: cancellationToken);
+        metadata["importSummary"] = document.Summary;
+        foreach (var row in document.Rows)
         {
-            Success = false,
-            Error = "Librer export is not supported. Format is read-only."
-        });
+            cancellationToken.ThrowIfCancellationRequested();
+            yield return new CatalogRecord((string)row["Id"]!, (string)row["Name"]!,
+                Enum.Parse<CatalogRecordKind>((string)row["Type"]!))
+            {
+                ParentId = (string?)row["ParentId"],
+                Size = Convert.ToInt64(row["Size"], System.Globalization.CultureInfo.InvariantCulture),
+                Properties = (IReadOnlyDictionary<string, object?>)row["Properties"]!
+            };
+        }
     }
 }

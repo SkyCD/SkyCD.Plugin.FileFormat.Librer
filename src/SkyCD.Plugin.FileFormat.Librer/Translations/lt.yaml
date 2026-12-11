@@ -1,0 +1,16 @@
+exceptions:
+  sky_cd:
+    plugin:
+      file_format:
+        librer:
+          exceptions:
+            librer_custom_data_parse_exception: "Nepavyko nuskaityti katalogo struktūros."
+            librer_decompression_exception: "Nepavyko nuskaityti suglaudintų katalogo duomenų."
+            librer_empty_file_structure_exception: "Kataloge nėra tinkamų įrašų."
+            librer_file_structure_parse_exception: "Nepavyko nuskaityti katalogo struktūros."
+            librer_filenames_parse_exception: "Nepavyko nuskaityti katalogo struktūros."
+            librer_header_parse_exception: "Nepavyko nuskaityti katalogo struktūros."
+            librer_invalid_archive_exception: "Kataloge yra netinkamų duomenų."
+            librer_missing_file_structure_exception: "Trūksta būtinos katalogo dalies."
+            librer_missing_header_exception: "Trūksta būtinos katalogo dalies."
+            librer_unsupported_version_exception: "Katalogo formatas arba versija nepalaikoma."
