@@ -1,3 +1,4 @@
+using SkyCD.SDK.Services;
 using SkyCD.SDK.Localization;
 using SkyCD.SDK.Capabilities.Catalog;
 using System.Runtime.CompilerServices;
@@ -16,7 +17,7 @@ namespace SkyCD.Plugin.FileFormat.Librer;
 /// </summary>
 public sealed class LibrerPlugin : IFileReader, IContentAwareFileFormatCapability
 {
-    public LibrerPlugin(ITranslationRegistry registry)
+    public LibrerPlugin(ITranslationService registry)
     {
         ArgumentNullException.ThrowIfNull(registry);
         registry.RegisterCatalog(new EmbeddedTranslationCatalog(typeof(LibrerPlugin).Assembly,

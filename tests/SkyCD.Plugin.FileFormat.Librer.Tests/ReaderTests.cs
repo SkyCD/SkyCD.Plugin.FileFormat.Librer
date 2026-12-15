@@ -11,7 +11,7 @@ namespace SkyCD.Plugin.FileFormat.Librer.Tests;
 
 public sealed class ReaderTests
 {
-    private readonly LibrerPlugin reader = new(new RecordingTranslationRegistry());
+    private readonly LibrerPlugin reader = new(new RecordingTranslationService());
 
     [Fact]
     public async Task ImportsRecordsWithKnownParentsAndSummary()

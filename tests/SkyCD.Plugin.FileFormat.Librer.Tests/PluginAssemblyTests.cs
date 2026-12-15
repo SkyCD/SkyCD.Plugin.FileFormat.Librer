@@ -13,7 +13,7 @@ public sealed class PluginAssemblyTests
     public void AssemblyExposesTheReaderAndRegistersImportErrorTranslations(string culture)
     {
         Assert.Single(typeof(LibrerPlugin).GetConstructors());
-        var registry = new RecordingTranslationRegistry();
+        var registry = new RecordingTranslationService();
         var reader = Assert.IsAssignableFrom<IFileReader>(new LibrerPlugin(registry));
         Assert.False(reader.SupportedFormat.CanWrite);
         Assert.IsNotAssignableFrom<IFileWriter>(reader);
