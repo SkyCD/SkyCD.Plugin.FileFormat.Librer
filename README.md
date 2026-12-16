@@ -62,8 +62,8 @@ Not supported:
   changed.
 - **How the notes were collected**: only the collected text imports, not the commands or rules
   Librer used to collect it.
-- **Files that hold no Librer record**: SkyCD offers this format only for files that are one, so a
-  `.dat` file from another program is not imported as a catalog.
+- **Files that hold no Librer record**: SkyCD offers this format only for a file that holds one, so
+  a `.dat` file saved by another program is not imported as a catalog.
 - **Damaged records**: a record with a missing or empty part, or one whose contents cannot be read,
   produces an error message instead of a half imported catalog.
 
