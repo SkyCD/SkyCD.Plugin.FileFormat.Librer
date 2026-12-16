@@ -80,5 +80,3 @@ Not supported:
       dotnet test tests/SkyCD.Plugin.FileFormat.Librer.Tests/SkyCD.Plugin.FileFormat.Librer.Tests.csproj -c Release
 
   The tests build their own synthetic record files, so running them needs no Librer installation.
-
-Licensed under [MIT](LICENSE). Bundled dependencies keep their own licenses.
