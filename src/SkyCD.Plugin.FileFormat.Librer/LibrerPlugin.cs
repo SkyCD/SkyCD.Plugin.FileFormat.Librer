@@ -136,7 +136,7 @@ public sealed class LibrerPlugin : IFileReader, IContentAwareFileFormatCapabilit
             {
                 ParentId = (string?)row["ParentId"],
                 Size = Convert.ToInt64(row["Size"], System.Globalization.CultureInfo.InvariantCulture),
-                Properties = (IReadOnlyDictionary<string, object?>)row["Properties"]!
+                Properties = new SkyCD.SDK.Properties.PropertiesCollection((IReadOnlyDictionary<string, object?>)row["Properties"]!)
             };
         }
     }
