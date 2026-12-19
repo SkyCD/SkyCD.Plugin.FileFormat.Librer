@@ -4,20 +4,20 @@
 [![Downloads](https://img.shields.io/github/downloads/SkyCD/SkyCD.Plugin.FileFormat.Librer/total?style=flat-square)](https://github.com/SkyCD/SkyCD.Plugin.FileFormat.Librer/releases)
 [![SkyCD v3.0+](https://img.shields.io/badge/SkyCD-v3.0%2B-blue?style=flat-square)](https://github.com/SkyCD/SkyCD/releases)
 
-# Librer
+# Librer Fileformats (readonly)
 
 This plugin lets SkyCD open the record files saved by [Librer](https://github.com/PJDude/librer),
 a free program that lists the files on your drives and discs and keeps that list so you can search
 it later. With the plugin installed, such a record opens as an ordinary SkyCD catalog: browse the
 folders and files Librer found, search for entries, and see the sizes, dates and notes it stored.
-Importing is read-only: SkyCD never changes the record file and cannot save this format back.
+Opening is read-only: SkyCD never changes the record file and cannot save this format back.
 
 ## Installation
 
 ### From the SkyCD marketplace (recommended)
 
 1. Open SkyCD and go to **Options → Plugins**.
-2. Search for "Librer" in the marketplace and choose **Install**.
+2. Search for "Librer Fileformats (readonly)" in the marketplace and choose **Install**.
 3. SkyCD activates the plugin; restart is not required.
 
 ### Manual installation
