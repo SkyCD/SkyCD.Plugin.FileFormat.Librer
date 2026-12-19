@@ -1,4 +1,6 @@
+using SkyCD.Testing;
 using System.IO;
+using SkyCD.SDK.Models;
 using System.Linq;
 using System.Threading.Tasks;
 using SkyCD.Plugin.FileFormat.Librer.Exceptions;
@@ -20,15 +22,16 @@ public sealed class ReaderTests
         var path = workspace.GetPath("sample.librer_data");
         path = LibrerTestHelper.CreateSampleLibrerCatalog(workspace, "sample.librer_data");
 
-        var result = reader.ReadAsync(path);
-        var rows = await result.Records.ToListAsync();
-        var media = Assert.Single(rows, row => row.Kind == CatalogRecordKind.Media);
+        using var result = new InMemoryCatalogRepository();
+        await reader.ReadAsync(path, result);
+        var rows = await result.Items.GetAll().ToListAsync();
+        var media = Assert.Single(rows, row => row.Kind == CatalogItemKind.Media);
         Assert.Equal(6, rows.Count);
-        Assert.Contains(rows, row => row.Kind == CatalogRecordKind.Folder && row.ParentId == media.Id);
-        Assert.Contains(rows, row => row.Kind == CatalogRecordKind.File && row.Size > 0);
+        Assert.Contains(rows, row => row.Kind == CatalogItemKind.Folder && row.ParentId == media.Id);
+        Assert.Contains(rows, row => row.Kind == CatalogItemKind.File && row.Size > 0);
         Assert.All(rows.Where(row => row != media),
             row => Assert.Contains(rows, parent => parent.Id == row.ParentId));
-        Assert.IsType<LibrerImportSummary>(result.Metadata["importSummary"]);
+        Assert.IsType<LibrerImportSummary>(result.Properties["importSummary"]);
     }
 
     [Fact]
@@ -38,7 +41,7 @@ public sealed class ReaderTests
         var path = workspace.GetPath("sample.librer_data");
         await File.WriteAllBytesAsync(path, [0]);
 
-        var result = reader.ReadAsync(path);
-        await Assert.ThrowsAsync<LibrerInvalidArchiveException>(async () => await result.Records.ToListAsync());
+        using var result = new InMemoryCatalogRepository();
+        await Assert.ThrowsAsync<LibrerInvalidArchiveException>(() => reader.ReadAsync(path, result));
     }
 }
