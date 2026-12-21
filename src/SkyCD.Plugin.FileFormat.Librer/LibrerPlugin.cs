@@ -1,15 +1,17 @@
 using System.Threading.Tasks;
-using SkyCD.SDK.Services;
-using SkyCD.SDK.Models;
 using SkyCD.SDK.Localization;
-using SkyCD.SDK.Capabilities.Catalog;
+using SkyCD.SDK.Database.Catalog;
+using SkyCD.SDK.Database.Catalog.Items;
+
 using System.Runtime.CompilerServices;
 using System.Collections.Generic;
 using System;
 using System.IO;
 using System.IO.Compression;
 using System.Threading;
-using SkyCD.SDK.Capabilities.FileFormats;
+using SkyCD.SDK.FileFormats;
+using SkyCD.SDK.FileFormats.Detection;
+using SkyCD.SDK.FileFormats.Reading;
 using SkyCD.Plugin.FileFormat.Librer.Parsing;
 
 namespace SkyCD.Plugin.FileFormat.Librer;
@@ -17,7 +19,7 @@ namespace SkyCD.Plugin.FileFormat.Librer;
 /// <summary>
 /// File format capability plugin for importing Librer disk database files (*.librer_data, *.librer_data_compr, *.dat).
 /// </summary>
-public sealed class LibrerPlugin : IFileReader, IContentAwareFileFormatCapability
+public sealed class LibrerPlugin : IFileReaderCapability, IContentAwareFileFormatCapability
 {
     public LibrerPlugin(ITranslationService registry)
     {
@@ -142,7 +144,7 @@ public sealed class LibrerPlugin : IFileReader, IContentAwareFileFormatCapabilit
             {
                 ParentId = (string?)row["ParentId"],
                 Size = Convert.ToInt64(row["Size"], System.Globalization.CultureInfo.InvariantCulture),
-                Properties = new SkyCD.SDK.Properties.PropertiesCollection((IReadOnlyDictionary<string, object?>)row["Properties"]!)
+                Properties = new SkyCD.SDK.Database.Catalog.Properties.PropertiesCollection((IReadOnlyDictionary<string, object?>)row["Properties"]!)
             };
         }
     }
